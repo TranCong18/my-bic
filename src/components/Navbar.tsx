@@ -160,7 +160,7 @@ function NavItem({
     >
       <div className="flex items-center">
         {children}
-        {hasSubmenu && <ChevronDown className="ml-1 w-3 h-3" />}
+        {hasSubmenu && <ChevronDown className="w-3 h-3 ml-1" />}
       </div>
 
       {/* Hiển thị chỉ báo cho trang đang active */}
@@ -273,7 +273,7 @@ function ProductMenu({ isActive = false }) {
   return (
     <div
       ref={productMenuRef}
-      className="group relative"
+      className="relative group"
       onMouseEnter={() => {
         if (window.innerWidth >= 1024) {
           setIsDropdownOpen(true);
@@ -343,7 +343,7 @@ function ProductMenu({ isActive = false }) {
                 {item.title}
               </Link>
               <ChevronRight
-                className="w-4 h-4 flex-shrink-0 cursor-pointer"
+                className="flex-shrink-0 w-4 h-4 cursor-pointer"
                 onClick={(e) => {
                   e.stopPropagation();
                   setActiveSubmenu(activeSubmenu === item.id ? null : item.id);
@@ -434,7 +434,7 @@ function MobileMenu() {
         } flex flex-col`}
       >
         {/* Header menu */}
-        <div className="flex justify-between items-center p-3 border-b">
+        <div className="flex items-center justify-between p-3 border-b">
           <div className="w-36">
             <a href="/">
               <img src="/bic-logo.png" alt="BIC Logo" className="h-auto" />
@@ -443,7 +443,7 @@ function MobileMenu() {
           <div className="flex items-center gap-4">
             <div className="relative">
               <ShoppingCart className="w-6 h-6" />
-              <span className="absolute -top-2 -right-2 bg-green-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+              <span className="absolute flex items-center justify-center w-5 h-5 text-xs text-white bg-green-600 rounded-full -top-2 -right-2">
                 0
               </span>
             </div>
@@ -458,12 +458,12 @@ function MobileMenu() {
         </div>
 
         {/* Content menu - sử dụng flex-1 để tự động điều chỉnh chiều cao */}
-        <div className="p-3 pb-0 overflow-y-auto flex-1">
-          <div className="text-gray-600 mb-3">ĐĂNG NHẬP</div>
+        <div className="flex-1 p-3 pb-0 overflow-y-auto">
+          <div className="mb-3 text-gray-600">ĐĂNG NHẬP</div>
 
           <a
             href="/dang-ky"
-            className="inline-block border border-gray-300 rounded px-4 py-2 text-center mb-3"
+            className="inline-block px-4 py-2 mb-3 text-center border border-gray-300 rounded"
           >
             ĐĂNG KÝ
           </a>
@@ -471,7 +471,7 @@ function MobileMenu() {
           <nav className="flex flex-col">
             <a
               href="/"
-              className="py-3 border-b border-gray-200 relative text-gray-700"
+              className="relative py-3 text-gray-700 border-b border-gray-200"
               onMouseEnter={() => setHoveredItem("home")}
               onMouseLeave={() => setHoveredItem(null)}
             >
@@ -486,7 +486,7 @@ function MobileMenu() {
 
             <a
               href="/san-pham"
-              className="py-3 border-b border-gray-200 relative text-gray-700"
+              className="relative py-3 text-gray-700 border-b border-gray-200"
               onMouseEnter={() => setHoveredItem("products")}
               onMouseLeave={() => setHoveredItem(null)}
             >
@@ -501,7 +501,7 @@ function MobileMenu() {
 
             <a
               href="/gioi-thieu"
-              className="py-3 border-b border-gray-200 relative text-gray-700"
+              className="relative py-3 text-gray-700 border-b border-gray-200"
               onMouseEnter={() => setHoveredItem("about")}
               onMouseLeave={() => setHoveredItem(null)}
             >
@@ -516,7 +516,7 @@ function MobileMenu() {
 
             <a
               href="/tin-tuc"
-              className="py-3 border-b border-gray-200 relative text-gray-700"
+              className="relative py-3 text-gray-700 border-b border-gray-200"
               onMouseEnter={() => setHoveredItem("news")}
               onMouseLeave={() => setHoveredItem(null)}
             >
@@ -531,7 +531,7 @@ function MobileMenu() {
 
             <a
               href="/khuyen-mai"
-              className="py-3 border-b border-gray-200 relative text-gray-700"
+              className="relative py-3 text-gray-700 border-b border-gray-200"
               onMouseEnter={() => setHoveredItem("promotions")}
               onMouseLeave={() => setHoveredItem(null)}
             >
@@ -546,7 +546,7 @@ function MobileMenu() {
 
             <a
               href="/lien-he"
-              className="py-3 border-b border-gray-200 relative text-gray-700"
+              className="relative py-3 text-gray-700 border-b border-gray-200"
               onMouseEnter={() => setHoveredItem("contact")}
               onMouseLeave={() => setHoveredItem(null)}
             >
@@ -560,7 +560,7 @@ function MobileMenu() {
             </a>
             <a
               href="/dang-nhap"
-              className="py-3 border-b border-gray-200 relative text-gray-700"
+              className="relative py-3 text-gray-700 border-b border-gray-200"
               onMouseEnter={() => setHoveredItem("login")}
               onMouseLeave={() => setHoveredItem(null)}
             >
@@ -619,10 +619,10 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-white border-b z-50 shadow-sm">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b shadow-sm">
       <div className="container mx-auto px-4 h-[82px] flex items-center justify-start">
         {/* Logo - thu về phía phải một chút */}
-        <div className="w-24 md:w-32 lg:w-24 ml-0 lg:ml-6">
+        <div className="w-24 ml-0 md:w-32 lg:w-24 lg:ml-6">
           <a href="/">
             <img
               src="/bic-logo.png"
@@ -639,7 +639,7 @@ export default function Navbar() {
           <NavItem href="/" isHome={true} isActive={currentPath === "/"}>
             TRANG CHỦ
           </NavItem>
-          <div className="h-5 w-px bg-gray-300"></div>
+          <div className="w-px h-5 bg-gray-300"></div>
           <ProductMenu
             isActive={
               currentPath.includes("/san-pham") ||
@@ -647,32 +647,32 @@ export default function Navbar() {
               currentPath.includes("/bao-hiem-")
             }
           />
-          <div className="h-5 w-px bg-gray-300"></div>
+          <div className="w-px h-5 bg-gray-300"></div>
           <NavItem
             href="/gioi-thieu"
             isActive={currentPath.includes("/gioi-thieu")}
           >
             GIỚI THIỆU
           </NavItem>
-          <div className="h-5 w-px bg-gray-300"></div>
+          <div className="w-px h-5 bg-gray-300"></div>
           <NavItem href="/tin-tuc" isActive={currentPath.includes("/tin-tuc")}>
             TIN TỨC
           </NavItem>
-          <div className="h-5 w-px bg-gray-300"></div>
+          <div className="w-px h-5 bg-gray-300"></div>
           <NavItem
             href="/khuyen-mai"
             isActive={currentPath.includes("/khuyen-mai")}
           >
             KHUYẾN MÃI
           </NavItem>
-          <div className="h-5 w-px bg-gray-300"></div>
+          <div className="w-px h-5 bg-gray-300"></div>
           <NavItem href="/lien-he" isActive={currentPath.includes("/lien-he")}>
             LIÊN HỆ
           </NavItem>
         </nav>
 
         {/* Auth & Cart - thu về phía trái một chút */}
-        <div className="hidden lg:flex items-center lg:gap-2 xl:gap-3 lg:pr-6 xl:pr-10 mr-0 lg:-mr-6 ml-auto">
+        <div className="items-center hidden ml-auto mr-0 lg:flex lg:gap-2 xl:gap-3 lg:pr-6 xl:pr-10 lg:-mr-6">
           <div className="flex items-center space-x-4">
             {/* Cart Icon - Đặt trước */}
             <Link to="/cart" className="text-gray-800 hover:text-red-600">
@@ -682,15 +682,15 @@ export default function Navbar() {
             {/* User Auth Status / Dropdown - Đặt sau */}
             {isAuthenticated ? (
               <div
-                className="relative group flex items-center cursor-pointer"
+                className="relative flex items-center cursor-pointer group"
                 onMouseEnter={handleUserDropdownMouseEnter}
                 onMouseLeave={handleUserDropdownMouseLeave}
               >
-                <div className="flex items-center space-x-2 px-3 py-2 rounded-md bg-gray-100">
+                <div className="flex items-center px-3 py-2 space-x-2 bg-gray-100 rounded-md">
                   {/* User Icon */}
                   <User className="w-5 h-5 text-red-600" />
                   {/* User Name - Display full name */}
-                  <span className="text-gray-800 font-medium text-sm">
+                  <span className="text-sm font-medium text-gray-800">
                     {`${user?.last_name || ""} ${user?.first_name || ""}`
                       .trim()
                       .toUpperCase()}
@@ -703,7 +703,7 @@ export default function Navbar() {
                 </div>
                 {isUserDropdownOpen && (
                   <div
-                    className="absolute top-full left-0 w-48 bg-white rounded-md shadow-lg z-50 py-1"
+                    className="absolute left-0 z-50 w-48 py-1 bg-white rounded-md shadow-lg top-full"
                     onMouseEnter={handleUserDropdownMouseEnter}
                     onMouseLeave={handleUserDropdownMouseLeave}
                     style={{ paddingTop: "10px", paddingBottom: "10px" }} // Add padding to increase hover area
@@ -711,7 +711,7 @@ export default function Navbar() {
                     {/* User Profile Link */}
                     <Link
                       to="/tai-khoan"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 text-left"
+                      className="block px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100"
                       onClick={() => setIsUserDropdownOpen(false)}
                     >
                       Trang cá nhân
@@ -719,7 +719,7 @@ export default function Navbar() {
                     {/* Personal Info Link */}
                     <Link
                       to="/tai-khoan/thong-tin-ca-nhan"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 text-left"
+                      className="block px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100"
                       onClick={() => setIsUserDropdownOpen(false)}
                     >
                       Thông tin cá nhân
@@ -727,7 +727,7 @@ export default function Navbar() {
                     {/* Change Password Link */}
                     <Link
                       to="/tai-khoan/doi-mat-khau"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 text-left"
+                      className="block px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100"
                       onClick={() => setIsUserDropdownOpen(false)}
                     >
                       Đổi mật khẩu
@@ -735,7 +735,7 @@ export default function Navbar() {
                     {/* Order History Link */}
                     <Link
                       to="/tai-khoan/don-hang"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 text-left"
+                      className="block px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100"
                       onClick={() => setIsUserDropdownOpen(false)}
                     >
                       Quản lý đơn hàng
@@ -744,7 +744,7 @@ export default function Navbar() {
                     {/* Logout Link */}
                     <button
                       onClick={logout}
-                      className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      className="block w-full px-4 py-2 text-sm text-left text-gray-700 hover:bg-gray-100"
                     >
                       Đăng xuất
                     </button>
@@ -771,10 +771,10 @@ export default function Navbar() {
         </div>
 
         {/* Menu mobile - hiển thị trên tablet và mobile */}
-        <div className="flex lg:hidden items-center gap-4 ml-auto">
+        <div className="flex items-center gap-4 ml-auto lg:hidden">
           <a href="/gio-hang.html" className="relative">
             <ShoppingCart className="w-5 h-5" />
-            <span className="absolute -top-2 -right-2 bg-green-600 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">
+            <span className="absolute flex items-center justify-center w-4 h-4 text-xs text-white bg-green-600 rounded-full -top-2 -right-2">
               0
             </span>
           </a>

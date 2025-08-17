@@ -18,6 +18,8 @@ import OrderPage from "./pages/OrderPage";
 import CartPage from "./pages/CartPage";
 import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import "./App.css";
+
+// Admin
 import AdminLayout from "./components/admin/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
 import Orders from "./pages/admin/Orders";
@@ -26,20 +28,19 @@ import Posts from "./pages/admin/Posts";
 import Users from "./pages/admin/Users";
 import Comments from "./pages/admin/Comments";
 import Statistics from "./pages/admin/Statistics";
+// import NewsAndVouchers from "./pages/admin/NewsAndVouchers";
+
+// Order flow
 import InsuranceOrderRouter from "./pages/order/InsuranceOrderRouter";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { isAuthenticated, isAdmin } = useAuth();
 
-  console.log("ProtectedRoute state:", { isAuthenticated, isAdmin }); // Debug log
-
   if (!isAuthenticated) {
-    console.log("Redirecting to login page"); // Debug log
     return <Navigate to="/dang-nhap" />;
   }
 
   if (!isAdmin) {
-    console.log("Redirecting to home page"); // Debug log
     return <Navigate to="/" />;
   }
 
@@ -49,6 +50,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 const AppRoutes = () => {
   return (
     <Routes>
+      {/* Public routes */}
       <Route path="/" element={<HomePage />} />
       <Route path="/gioi-thieu" element={<AboutPage />} />
       <Route path="/lien-he" element={<ContactPage />} />
@@ -57,6 +59,8 @@ const AppRoutes = () => {
       <Route path="/tin-tuc" element={<NewsPage />} />
       <Route path="/khuyen-mai" element={<PromotionsPage />} />
       <Route path="/san-pham" element={<ProductsPage />} />
+
+      {/* Product detail routes */}
       <Route
         path="/san-pham/bao-hiem-trach-nhiem-dan-su-chu-xe-o-to"
         element={
@@ -121,9 +125,13 @@ const AppRoutes = () => {
         path="/san-pham/bao-hiem-an-ninh-mang"
         element={<ProductDetailPage productSlug="bao-hiem-an-ninh-mang" />}
       />
+
+      {/* Category routes */}
       <Route path="/san-pham/:category" element={<ProductsPage />} />
       <Route path="/danh-muc/:category" element={<ProductsPage />} />
       <Route path="/danh-muc/:category.html" element={<ProductsPage />} />
+
+      {/* Order & cart */}
       <Route path="/nhap-thong-tin.html" element={<OrderPage />} />
       <Route
         path="/mua-bao-hiem/:category/:productId"
@@ -134,9 +142,9 @@ const AppRoutes = () => {
         element={<InsuranceOrderRouter />}
       />
       <Route path="/mua-ngay/:productType" element={<InsuranceOrderRouter />} />
-      <Route path="/gio-hang.html" element={<CartPage />} />
+      <Route path="/Cart" element={<CartPage />} />
 
-      {/* Các route cụ thể cho từng sản phẩm */}
+      {/* Old product routes (with .html) */}
       <Route
         path="/bao-hiem-trach-nhiem-dan-su-chu-xe-o-to-9.html"
         element={
@@ -173,8 +181,11 @@ const AppRoutes = () => {
         <Route path="users" element={<Users />} />
         <Route path="comments" element={<Comments />} />
         <Route path="statistics" element={<Statistics />} />
+        {/* ✅ Gộp News + Vouchers */}
+        {/* <Route path="news-vouchers" element={<NewsAndVouchers />} /> */}
       </Route>
 
+      {/* Insurance order (special routes) */}
       <Route
         path="/mua-bao-hiem/bao-hiem-an-ninh-mang"
         element={<InsuranceOrderRouter />}
